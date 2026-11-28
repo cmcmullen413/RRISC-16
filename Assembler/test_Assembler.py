@@ -34,33 +34,48 @@ def assertManyLines(asmList, binList):
 ####################
 # One test for each operation, varying registers
 #
-# add x0, x1, x2 -> 00 0 0 010 001 000 000
+# add x0, x1, x2   -> 00 0 0 010 001 000 000
 def test_add():
     assertSingleLine("add x0, x1, x2", "0000010001000000")
-# sll x3, x4, x5 -> 01 0 0 101 100 011 000
+# sll x3, x4, x5   -> 01 0 0 101 100 011 000
 def test_sll():
     assertSingleLine("sll x3, x4, x5", "0100101100011000")
 # srl x6, x7, zero -> 10 0 0 000 111 110 000
 def test_srl():
     assertSingleLine("srl x6, x7, zero", "1000000111110000")
-# sra ra, sp, a0 -> 11 0 0 011 010 001 000
+# sra ra, sp, a0   -> 11 0 0 011 010 001 000
 def test_sra():
     assertSingleLine("sra ra, sp, a0", "1100011010001000")
-# sub a1, a2, s0 -> 00 1 0 110 101 100 000
+# sub a1, a2, s0   -> 00 1 0 110 101 100 000
 def test_sub():
     assertSingleLine("sub a1, a2, s0", "0010110101100000")
-# xor s1, x0, x1 -> 01 1 0 001 000 111 000
+# xor s1, x0, x1   -> 01 1 0 001 000 111 000
 def test_xor():
     assertSingleLine("xor s1, x0, x1", "0110001000111000")
-# or  x2, t0, t1 -> 10 1 0 100 011 010 000
+# or  x2, t0, t1   -> 10 1 0 100 011 010 000
 def test_or():
     assertSingleLine("or x2, t0, t1",  "1010100011010000")
-# and t2, x6, x7 -> 11 1 0 111 110 101 000
+# and t2, x6, x7   -> 11 1 0 111 110 101 000
 def test_and():
     assertSingleLine("and t2, x6, x7", "1110111110101000")
 
 # I-Type Tests
 ####################
+# One test for each operation, varying registers and immediates
+# Immediates not only vary in value but also in dec, bin, hex, oct
+#
+# addi x0, x1, 0       -> 00 00000 001 000 001
+def test_addi():
+    assertSingleLine("addi x0, x1, 0", "")
+# slli x2, x3, 0b01111 -> 01 01111 001 000 001
+def test_slli():
+    assertSingleLine("slli x2, x3, 0b01111", "")
+# srli x4, x5, 0x1f    -> 10 11111 001 000 001
+def test_srli():
+    assertSingleLine("srli x4, x5, 0x1f", "")
+# srai x6, x7, 0o25    -> 11 10101 001 000 001
+def test_srai():
+    assertSingleLine("srai x6, x7, 0o25", "")
 
 # S-Type Tests
 ####################
