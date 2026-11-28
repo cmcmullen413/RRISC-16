@@ -66,20 +66,34 @@ def test_and():
 #
 # addi x0, x1, 0       -> 00 00000 001 000 001
 def test_addi():
-    assertSingleLine("addi x0, x1, 0", "")
+    assertSingleLine("addi x0, x1, 0", "0000000001000001")
 # slli x2, x3, 0b01111 -> 01 01111 001 000 001
 def test_slli():
-    assertSingleLine("slli x2, x3, 0b01111", "")
+    assertSingleLine("slli x2, x3, 0b01111", "0101111001000001")
 # srli x4, x5, 0x1f    -> 10 11111 001 000 001
 def test_srli():
-    assertSingleLine("srli x4, x5, 0x1f", "")
+    assertSingleLine("srli x4, x5, 0x1f", "1011111001000001")
 # srai x6, x7, 0o25    -> 11 10101 001 000 001
 def test_srai():
-    assertSingleLine("srai x6, x7, 0o25", "")
+    assertSingleLine("srai x6, x7, 0o25", "1110101001000001")
 
 # L-Type Tests
 ####################
 # Test lw and jalr a few times each with varying registers and immediates
+# Also test with the different base-offset formats
+#
+# lw x0, 0(x1)           -> 0000000 001 000 010
+def test_lw_0():
+    assertSingleLine("lw x0, 0(x1)", "0000000001000010")
+# lw x2, 0x7f(x3)        -> 1111111 011 010 010
+def test_lw_7f():
+    assertSingleLine("lw x2, 0x7f(x3)", "1111111011010010")
+# jalr x4, 0b0111111(x5) -> 0111111 101 100 111
+def test_jalr_0111111():
+    assertSingleLine("jalr x4, 0b0111111(x5", "0111111101100111")
+# jalr x6, 0o052(x7)     -> 0101010 111 110 111
+def test_jalr_052():
+    assertSingleLine("jalr x6, 0o052(x7)", "0101010111110111")
 
 # S-Type Tests
 ####################
