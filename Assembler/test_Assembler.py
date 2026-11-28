@@ -77,17 +77,28 @@ def test_srli():
 def test_srai():
     assertSingleLine("srai x6, x7, 0o25", "")
 
+# L-Type Tests
+####################
+# Test lw and jalr a few times each with varying registers and immediates
+
 # S-Type Tests
 ####################
+# Test sw many times, varying registers and immediates
 
 # SB-Type Tests
 ####################
+# Test each branch type, varying registers and immediates
+# Will be tested with labels in the multi-line tests
 
 # U-Type Tests
 ####################
+# Test lui many times, varying register and immediate
 
 # UJ-Type Tests
 ####################
+# Test jal many times, varuing register and immediates
+# Will be tested with labels in the multi-line tests
 
 # Multi-Line Tests
 ####################
+# Test branches and jumps with labels
