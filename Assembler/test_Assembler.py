@@ -117,15 +117,44 @@ def test_sw_125():
 ####################
 # Test each branch type, varying registers and immediates
 # Will be tested with labels in the multi-line tests
+#
+# beq x0, x1, 0o00    -> 00 00 001 000 000 101
+def test_beq():
+    assertSingleLine("beq x0, x1, 0o00", "0000001000000101")
+# bne x2, x3, 15      -> 01 01 011 010 111 101
+def test_beq():
+    assertSingleLine("bne x2, x3, 15", "0101011010111101")
+# blt x4, x5, 0x1f    -> 10 11 101 100 111 101
+def test_beq():
+    assertSingleLine("blt x4, x5, 0x1f", "1011101100111101")
+# bge x6, x7, 0b10000 -> 11 10 111 110 000 101
+def test_beq():
+    assertSingleLine("bge x6, x7, 0b10000", "1110111110000101")
 
 # U-Type Tests
 ####################
 # Test lui many times, varying register and immediate
+#
+# lui x4, 0b00000000000 -> 00000000000 01 100
+def test_lui_00000000000():
+    assertSingleLine("lui x1, 0b00000000000", "0000000000001100")
+# lui x5, 0x3ff         -> 01111111111 11 100
+def test_lui_00000000000():
+    assertSingleLine("lui x3, 0x3ff", "0111111111011100")
+# lui x6, 0o2000        -> 10000000000 01 100
+def test_lui_00000000000():
+    assertSingleLine("lui x5, 0o2000", "1000000000001100")
+# lui x7, -1            -> 11111111111 11 100
+def test_lui_00000000000():
+    assertSingleLine("lui x7, -1", "1111111111111100")
 
 # UJ-Type Tests
 ####################
-# Test jal many times, varuing register and immediates
+# Test jal many times, varying register and immediates
 # Will be tested with labels in the multi-line tests
+#
+# 
+
 
 # Multi-Line Tests
 ####################
