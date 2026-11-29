@@ -88,12 +88,12 @@ def test_lw_0():
 # lw x2, 0x7f(x3)        -> 1111111 011 010 010
 def test_lw_7f():
     assertSingleLine("lw x2, 0x7f(x3)", "1111111011010010")
-# jalr x4, 0b0111111(x5) -> 0111111 101 100 111
+# jalr x4, x5, 0b0111111 -> 0111111 101 100 111
 def test_jalr_0111111():
-    assertSingleLine("jalr x4, 0b0111111(x5", "0111111101100111")
-# jalr x6, 0o052(x7)     -> 0101010 111 110 111
+    assertSingleLine("jalr x4, x5, 0b0111111", "0111111101100111")
+# jalr x6, x7, 0o052     -> 0101010 111 110 111
 def test_jalr_052():
-    assertSingleLine("jalr x6, 0o052(x7)", "0101010111110111")
+    assertSingleLine("jalr x6, x7, 0o052", "0101010111110111")
 
 # S-Type Tests
 ####################
@@ -104,14 +104,14 @@ def test_jalr_052():
 def test_sw_00():
     assertSingleLine("sw x1, 0x00(x0)", "0000001000000011")
 # sw x3, -64(x2)       -> 1000 011 010 000 011
-def test_sw_00():
+def test_sw_n64():
     assertSingleLine("sw x3, -64(x2)", "1000011010000011")
-# sw x5, 0b0101010(x4) -> 0101 101 100 010 011
-def test_sw_00():
-    assertSingleLine("sw x5, 0b0101010(x4)", "0101101100010011")
-# sw x7, 0o125(x6)     -> 1010 111 110 101 011
-def test_sw_00():
-    assertSingleLine("sw x7, 0o125(x6)", "1010111110101011")
+# sw x5, x4, 0b0101010 -> 0101 101 100 010 011
+def test_sw_0101010():
+    assertSingleLine("sw x5, x4, 0b0101010", "0101101100010011")
+# sw x7, x6, 0o125     -> 1010 111 110 101 011
+def test_sw_125():
+    assertSingleLine("sw x7, x6, 0o125", "1010111110101011")
 
 # SB-Type Tests
 ####################
