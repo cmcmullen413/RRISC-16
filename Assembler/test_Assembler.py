@@ -153,8 +153,18 @@ def test_lui_00000000000():
 # Test jal many times, varying register and immediates
 # Will be tested with labels in the multi-line tests
 #
-# 
-
+# jal x0, -1           -> 111111111 000 110
+def test_jal_n1():
+    assertSingleLine("jal x0, -1", "111111111000110")
+# jal x1, 0x000        -> 000000000 001 110
+def test_jal_0():
+    assertSingleLine("jal x1, 0x000", "000000000001110")
+# jal x2, 0b1000000000 -> 100000000 010 110
+def test_jal_n1():
+    assertSingleLine("jal x2, 0b1000000000", "100000000010110")
+# jal x3, 0o0777       -> 011111111 011 110
+def test_jal_n1():
+    assertSingleLine("jal x3, 0o0777", "011111111011110")
 
 # Multi-Line Tests
 ####################
