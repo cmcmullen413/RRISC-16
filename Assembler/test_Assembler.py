@@ -122,13 +122,13 @@ def test_sw_125():
 def test_beq():
     assertSingleLine("beq x0, x1, 0o00", "0000001000000101")
 # bne x2, x3, 15      -> 01 01 011 010 111 101
-def test_beq():
+def test_bne():
     assertSingleLine("bne x2, x3, 15", "0101011010111101")
 # blt x4, x5, 0x1f    -> 10 11 101 100 111 101
-def test_beq():
+def test_blt():
     assertSingleLine("blt x4, x5, 0x1f", "1011101100111101")
 # bge x6, x7, 0b10000 -> 11 10 111 110 000 101
-def test_beq():
+def test_bge():
     assertSingleLine("bge x6, x7, 0b10000", "1110111110000101")
 
 # U-Type Tests
@@ -139,13 +139,13 @@ def test_beq():
 def test_lui_00000000000():
     assertSingleLine("lui x1, 0b00000000000", "0000000000001100")
 # lui x5, 0x3ff         -> 01111111111 11 100
-def test_lui_00000000000():
+def test_lui_3ff():
     assertSingleLine("lui x3, 0x3ff", "0111111111011100")
 # lui x6, 0o2000        -> 10000000000 01 100
-def test_lui_00000000000():
+def test_lui_2000():
     assertSingleLine("lui x5, 0o2000", "1000000000001100")
 # lui x7, -1            -> 11111111111 11 100
-def test_lui_00000000000():
+def test_lui_n1():
     assertSingleLine("lui x7, -1", "1111111111111100")
 
 # UJ-Type Tests
@@ -157,13 +157,13 @@ def test_lui_00000000000():
 def test_jal_n1():
     assertSingleLine("jal x0, -1", "111111111000110")
 # jal x1, 0x000        -> 000000000 001 110
-def test_jal_0():
+def test_jal_000():
     assertSingleLine("jal x1, 0x000", "000000000001110")
 # jal x2, 0b1000000000 -> 100000000 010 110
-def test_jal_n1():
+def test_jal_1000000000():
     assertSingleLine("jal x2, 0b1000000000", "100000000010110")
 # jal x3, 0o0777       -> 011111111 011 110
-def test_jal_n1():
+def test_jal_0777():
     assertSingleLine("jal x3, 0o0777", "011111111011110")
 
 # Multi-Line Tests
