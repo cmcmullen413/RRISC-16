@@ -98,6 +98,20 @@ def test_jalr_052():
 # S-Type Tests
 ####################
 # Test sw many times, varying registers and immediates
+# Also test with different base-offset formats
+#
+# sw x1, 0x00(x0)      -> 0000 001 000 000 011
+def test_sw_00():
+    assertSingleLine("sw x1, 0x00(x0)", "0000001000000011")
+# sw x3, -64(x2)       -> 1000 011 010 000 011
+def test_sw_00():
+    assertSingleLine("sw x3, -64(x2)", "1000011010000011")
+# sw x5, 0b0101010(x4) -> 0101 101 100 010 011
+def test_sw_00():
+    assertSingleLine("sw x5, 0b0101010(x4)", "0101101100010011")
+# sw x7, 0o125(x6)     -> 1010 111 110 101 011
+def test_sw_00():
+    assertSingleLine("sw x7, 0o125(x6)", "1010111110101011")
 
 # SB-Type Tests
 ####################
