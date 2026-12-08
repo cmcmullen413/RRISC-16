@@ -169,3 +169,39 @@ def test_jal_0777():
 # Multi-Line Tests
 ####################
 # Test branches and jumps with labels
+#
+# Procedure: add x0, x1, x2     -> 00 0 0 010 001 000 000
+# jalr x4, 0(ra)                -> 0000000 001 100 111
+#
+# Loop:
+# beq x0, x1, Break             -> 00 00 001 000 101 101
+# add x2, x3, x4                -> 00 0 0 100 011 010 000
+# jal x5, Procedure             -> 0000000100 101 110
+# add x6, x7, x0                -> 00 0 0 000 111 110 000
+# bne x1, x2, Loop              -> 01 00 010 001 100 101
+# Break:
+#
+asmLines = [
+    "Procedure: add x0, x1, x2",
+    "jalr x4, 0(ra)",
+    "",
+    "Loop:",
+    "beq x0, x1, Break",
+    "add x2, x3, x4",
+    "jal x5, Procedure",
+    "add x6, x7, x0",
+    "bne x1, x2, Loop",
+    "Break:"
+]
+binLines = [
+    "0000010001000000",
+    "0000000001100111",
+    "0000001000101101",
+    "0000100011010000",
+    "0000000100101110",
+    "0000000111110000",
+    "0100010001100101"
+]
+#
+def test_labels():
+    assertManyLines(asmLines, binLines)
