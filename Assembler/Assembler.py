@@ -235,7 +235,7 @@ def assembleIType(instr, rd, rs1, imm):
     rdBin  = getRegBin(rd)
     opcode = typeToOpcode['I']
     # Return them as once string
-    return f"{f2Bin} {immBin} {rs1Bin} {rdBin} {opcode}"
+    return f"{f2Bin}{immBin}{rs1Bin}{rdBin}{opcode}"
 
 def assembleLType(instr, rd, rs1, imm):
     # Get all the binary pieces

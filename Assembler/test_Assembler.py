@@ -69,13 +69,13 @@ def test_addi():
     assertSingleLine("addi x0, x1, 0", "0000000001000001")
 # slli x2, x3, 0b01111 -> 01 01111 001 000 001
 def test_slli():
-    assertSingleLine("slli x2, x3, 0b01111", "0101111001000001")
+    assertSingleLine("slli x2, x3, 0b01111", "0101111011010001")
 # srli x4, x5, 0x1f    -> 10 11111 001 000 001
 def test_srli():
-    assertSingleLine("srli x4, x5, 0x1f", "1011111001000001")
+    assertSingleLine("srli x4, x5, 0x1f", "1011111101100001")
 # srai x6, x7, 0o25    -> 11 10101 001 000 001
 def test_srai():
-    assertSingleLine("srai x6, x7, 0o25", "1110101001000001")
+    assertSingleLine("srai x6, x7, 0o25", "1110101111110001")
 
 # L-Type Tests
 ####################
