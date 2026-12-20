@@ -73,12 +73,12 @@ Below is a road map to track my current progress though the process, and I will 
 <!-- ROADMAP -->
 ## Roadmap
 
-- [ ] Instruction Set
-- [ ] Architecture
-- [ ] Assembler
-- [ ] Emulator
+- [ ]Instruction Set (Done)
+- [ ] Architecture (Done
+- [ ] Assembler (Began)
+- [ ] Emulator (Needs Tested)
 - [ ] Hardware Design
-- [ ] Breadboard Herdware?
+- [ ] Breadboard Hardware?
 
 See the [open issues](https://github.com/cmcmullen413/RRISC-16/issues) for a full list of proposed features (and known issues).
 
